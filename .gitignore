@@ -1,0 +1,15 @@
+﻿Yedinci Gece/
+SENARYO.md
+YedinciGece3D/Library/
+YedinciGece3D/Temp/
+YedinciGece3D/Obj/
+YedinciGece3D/Logs/
+YedinciGece3D/UserSettings/
+YedinciGece3D/Build/
+YedinciGece3D/Builds/
+
+YedinciGece3D/*.csproj
+YedinciGece3D/*.sln
+YedinciGece3D/*.slnx
+YedinciGece3D/.vsconfig
+YedinciGece3D/.vs/
