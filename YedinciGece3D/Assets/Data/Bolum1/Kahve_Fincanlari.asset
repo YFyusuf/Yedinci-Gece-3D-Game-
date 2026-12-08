@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc075e3a81924d44698ea4b25edf8811, type: 3}
+  m_Name: Kahve_Fincanlari
+  m_EditorClassIdentifier: Assembly-CSharp::YedinciGece.Data.ClueDefinition
+  id: kahve_fincanlari
+  displayName: "Kahve fincanlar\u0131"
+  memory: "\u0130ki fincan. Biri bo\u015F, di\u011Feri hi\xE7 i\xE7ilmemi\u015F, so\u011Fumu\u015F. Beni beklemi\u015F."
+  isKey: 0
+  guaranteed: 0

@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1937594a7ebdf4e45a5541bf69ed8f20, type: 3}
+  m_Name: Bolum1_Diyalog
+  m_EditorClassIdentifier: Assembly-CSharp::YedinciGece.Data.DialogueDefinition
+  openingLines:
+  - speaker: Elif
+    text: "Yine mi ge\xE7 kald\u0131n? Saat 11, yemek so\u011Fudu."
+  playerName: Mert
+  choices:
+  - text: "\xD6z\xFCr dilerim, i\u015F uzad\u0131."
+    requiredClue: {fileID: 0}
+    replyLines:
+    - speaker: Elif
+      text: "Her seferinde ayn\u0131 bahane."
+  - text: "Sana ne, benim i\u015Fim."
+    requiredClue: {fileID: 0}
+    replyLines:
+    - speaker: Elif
+      text: "\u0130\u015Fte bu. Hep b\xF6ylesin."
+  - text: "O foto\u011Fraf\u0131 hat\u0131rl\u0131yor musun? Kapadokya'y\u0131?"
+    requiredClue: {fileID: 11400000, guid: d689327ee5695e24498830862ed17453, type: 2}
+    replyLines:
+    - speaker: Elif
+      text: "Hat\u0131rl\u0131yorum. Sen hat\u0131rl\u0131yor musun, as\u0131l soru o."
+  outburstLines:
+  - speaker: Mert
+    text: "B\u0131kt\u0131m senden art\u0131k!"
+  closingLines:
+  - speaker: 
+    text: "Elif kap\u0131y\u0131 \xE7arp\u0131p \xE7\u0131kt\u0131. Ya\u011Fmurun sesi i\xE7eri doldu."

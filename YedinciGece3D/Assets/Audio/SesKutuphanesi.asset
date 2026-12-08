@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d1919772ed0f2a4b9a74cc610b3541e, type: 3}
+  m_Name: SesKutuphanesi
+  m_EditorClassIdentifier: Assembly-CSharp::YedinciGece.Audio.SoundLibrary
+  rain: {fileID: 11400000, guid: 9b9d9119d2de7a74c9073022df102de3, type: 2}
+  thunder: {fileID: 11400000, guid: 548eadc8be4797d409f93645c732875f, type: 2}
+  clockTick: {fileID: 11400000, guid: fb6026a108a38cc4cb53174af4d83a58, type: 2}
+  footstep: {fileID: 11400000, guid: e4f4391cf7821cb46912fc90137932aa, type: 2}
+  toggles:
+  - objectName: "Kap\u0131"
+    open: {fileID: 11400000, guid: e4d0eb5011b9b7a42bc40adf9c0e74cf, type: 2}
+    close: {fileID: 11400000, guid: 7c259af115504ea46b51c03bcda064ab, type: 2}
+    locked: {fileID: 11400000, guid: cffc89a29085d0642a56d96c94730518, type: 2}
+  - objectName: Dolap
+    open: {fileID: 11400000, guid: be3859e682752d24b83e9589d65fc645, type: 2}
+    close: {fileID: 11400000, guid: 567ff713e69f7a64fbb9d30ca0c22195, type: 2}
+    locked: {fileID: 0}
+  - objectName: "\xC7ekmece"
+    open: {fileID: 11400000, guid: b5d682f2f84776b4fbbc2565eef9dc07, type: 2}
+    close: {fileID: 11400000, guid: 375c61e16ce5c884292d4de956dfbe4d, type: 2}
+    locked: {fileID: 0}
+  - objectName: "F\u0131r\u0131n"
+    open: {fileID: 11400000, guid: b5d682f2f84776b4fbbc2565eef9dc07, type: 2}
+    close: {fileID: 11400000, guid: 567ff713e69f7a64fbb9d30ca0c22195, type: 2}
+    locked: {fileID: 0}
+  - objectName: Pencere
+    open: {fileID: 11400000, guid: 225511fee5a74544282f1cfe3fe6af28, type: 2}
+    close: {fileID: 11400000, guid: 396038780346c2f4cb8c79f358f07081, type: 2}
+    locked: {fileID: 0}
+  - objectName: "Du\u015Fakabin"
+    open: {fileID: 11400000, guid: 225511fee5a74544282f1cfe3fe6af28, type: 2}
+    close: {fileID: 11400000, guid: 396038780346c2f4cb8c79f358f07081, type: 2}
+    locked: {fileID: 0}

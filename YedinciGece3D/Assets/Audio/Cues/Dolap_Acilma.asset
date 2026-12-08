@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ab934190dd63fb47b23045cd74f7ad7, type: 3}
+  m_Name: Dolap_Acilma
+  m_EditorClassIdentifier: Assembly-CSharp::YedinciGece.Audio.SoundCue
+  clips:
+  - {fileID: 8300000, guid: c9abc2f60d32ff141a764b40b0169e8d, type: 3}
+  - {fileID: 8300000, guid: 7bdecfb2d39afc443ab9839ecfd4009e, type: 3}
+  volume: 0.25
+  pitchMin: 1.2
+  pitchMax: 1.35
+  spatialBlend: 1
+  maxDistance: 10

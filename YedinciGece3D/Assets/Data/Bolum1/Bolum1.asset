@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 998e634f7bc0c2244b9d525236751731, type: 3}
+  m_Name: Bolum1
+  m_EditorClassIdentifier: Assembly-CSharp::YedinciGece.Data.ChapterDefinition
+  number: 1
+  title: "\u0130lk Gece"
+  openingLines:
+  - speaker: 
+    text: "Baz\u0131 geceler bitmez."
+  - speaker: Elif
+    text: "Uyand\u0131n m\u0131? Hat\u0131rl\u0131yor musun neler oldu\u011Funu?"
+  - speaker: Mert
+    text: "Bir \u015Feyler hat\u0131rl\u0131yorum... ama tam de\u011Fil."
+  monologue: "Bu sahneyi hat\u0131rl\u0131yorum. Ama nas\u0131l?"
+  objective: "Neler oldu\u011Funu \xF6\u011Frenmek istiyorsan ipu\xE7lar\u0131n\u0131 topla ve e\u015Fini bul."
+  clues:
+  - {fileID: 11400000, guid: d689327ee5695e24498830862ed17453, type: 2}
+  - {fileID: 11400000, guid: 2e1e96af78a805e489f6f21bb85efd19, type: 2}
+  - {fileID: 11400000, guid: 0ae6fe97b366f5b4a93d35556d4395ef, type: 2}
+  breakdownAfterClues: 1
+  breakdownSeconds: 25
+  breakdownMessage: "I\u015F\u0131klar titriyor! Karanl\u0131k \xE7\xF6kmeden kalan ipu\xE7lar\u0131n\u0131 bul."
+  cluesLostMessage: "{0} karanl\u0131kta kayboldu. Ba\u015Fka bir gece yeniden \xE7\u0131kacak."
+  elifHint: Salondan bir ses geliyor...
+  dialogue: {fileID: 11400000, guid: b23aca3080f98ca4bad5e341a70b8139, type: 2}

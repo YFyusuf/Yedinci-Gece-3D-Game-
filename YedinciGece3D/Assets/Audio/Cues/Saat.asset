@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ab934190dd63fb47b23045cd74f7ad7, type: 3}
+  m_Name: Saat
+  m_EditorClassIdentifier: Assembly-CSharp::YedinciGece.Audio.SoundCue
+  clips:
+  - {fileID: 8300000, guid: c3682540b010e764e9be3caf7e08159c, type: 3}
+  - {fileID: 8300000, guid: 94935bf7bf127614e827e939f513ebdf, type: 3}
+  volume: 0.35
+  pitchMin: 1
+  pitchMax: 1
+  spatialBlend: 1
+  maxDistance: 8
