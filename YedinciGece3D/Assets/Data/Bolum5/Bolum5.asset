@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 998e634f7bc0c2244b9d525236751731, type: 3}
+  m_Name: Bolum5
+  m_EditorClassIdentifier: Assembly-CSharp::YedinciGece.Data.ChapterDefinition
+  number: 5
+  title: "Cevaps\u0131z Arama"
+  openingLines: []
+  monologue: "Her gece biraz daha ileri gidiyorum. Ama hep ge\xE7 kal\u0131yorum."
+  objective: "Neler oldu\u011Funu \xF6\u011Frenmek istiyorsan ipu\xE7lar\u0131n\u0131 topla ve e\u015Fini bul."
+  clues:
+  - {fileID: 11400000, guid: 7c531f00f7c3ad94a9672459765126a6, type: 2}
+  - {fileID: 11400000, guid: ddcd9d214a1c2564288af89632403a43, type: 2}
+  - {fileID: 11400000, guid: 8b8a929774685b44badf59ccfd152cef, type: 2}
+  breakdownKind: 4
+  breakdownLabel: "Ev \u0131slan\u0131yor..."
+  breakdownAfterClues: 1
+  breakdownSeconds: 35
+  breakdownMessage: "Evin i\xE7inde ya\u011Fmur ya\u011F\u0131yor! Zemin kayganla\u015F\u0131yor, yava\u015F git."
+  cluesLostMessage: "Su her yeri bast\u0131. {0} bu gece kayboldu."
+  cluesReturnedMessage: "D\xFCn gece kaybolan {0} bu gece yeniden ortaya \xE7\u0131kt\u0131."
+  elifHint: Salondan bir ses geliyor...
+  dialogue: {fileID: 11400000, guid: bdf2c7dad61239e4f89da4d81368efb5, type: 2}
+  followObjective: "Banyodan su sesi geliyor. Elif'in pe\u015Finden git."
+  followFlickerSeconds: 2.5
+  death: {fileID: 11400000, guid: 2054c9134c59fdb40859ee74c66ee99e, type: 2}
+  afterDeathLines: []
+  closingLine: "Art\u0131k biliyorum. Ne yaparsam yapay\u0131m, o gidiyor."
+  music: {fileID: 11400000, guid: 521f202de30cb6d418907434a9f89118, type: 2}
+  finale: {fileID: 0}

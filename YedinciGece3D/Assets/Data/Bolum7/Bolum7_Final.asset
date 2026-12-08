@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 267f5ff344138b84e86dfc5824ef55e1, type: 3}
+  m_Name: Bolum7_Final
+  m_EditorClassIdentifier: Assembly-CSharp::YedinciGece.Data.FinaleDefinition
+  boxObjective: "Elif evde yok. Salonun ortas\u0131nda bir kutu duruyor."
+  boxPrompt: Kutuyu incele
+  boxLines:
+  - speaker: Mert
+    text: "Bu kutuyu ben mi haz\u0131rlad\u0131m? Hat\u0131rlam\u0131yorum."
+  - speaker: 
+    text: "\u0130\xE7inde: {0}."
+  - speaker: Mert
+    text: "Her gece bir tanesini buldum. Hepsi buradaym\u0131\u015F zaten."
+  - speaker: 
+    text: "Bir foto\u011Fraf. Sadece Mert var. Yan\u0131ndaki yer bo\u015F."
+  - speaker: Mert
+    text: "Bu foto\u011Fraf b\xF6yle de\u011Fildi. Yan\u0131mda biri vard\u0131. Yan\u0131mda o vard\u0131."
+  - speaker: 
+    text: "Y\xFCz\xFCk. Kap\u0131y\u0131 \xE7arpmadan \xF6nce \xE7\u0131kar\u0131p masaya b\u0131rakm\u0131\u015Ft\u0131."
+  - speaker: 
+    text: "Mektubun tamam\u0131. Son sat\u0131r:"
+  - speaker: 
+    text: "'Bu ak\u015Fam sinemaya gidelim. Her \u015Feye ba\u015Ftan ba\u015Flayal\u0131m. Saat 9'da. L\xFCtfen ge\xE7 kalma.'"
+  - speaker: Mert
+    text: "Ge\xE7 kald\u0131m. Yedi gecedir ge\xE7 kal\u0131yorum."
+  - speaker: 
+    text: "Daire kap\u0131s\u0131 a\xE7\u0131l\u0131yor. Kendili\u011Finden."
+  walkLines:
+  - speaker: 
+    text: "Kap\u0131 a\xE7\u0131k. Koridor karanl\u0131k ve sessiz."
+  - speaker: 
+    text: "Merdiven. K\u0131r\u0131k basamak h\xE2l\xE2 orada. Bu sefer d\xFC\u015Fm\xFCyorum."
+  - speaker: 
+    text: "Bina giri\u015Fi. Cam kap\u0131 ard\u0131na kadar a\xE7\u0131k."
+  - speaker: 
+    text: "Kald\u0131r\u0131m. Su birikintileri. Ya\u011Fmur yava\u015Fl\u0131yor."
+  - speaker: 
+    text: "Kav\u015Fak."
+  confrontation: {fileID: 11400000, guid: f694be5d61170574783f019d85db1189, type: 2}
+  elifDistance: 1.7
+  elifEyeHeight: 1.55
+  choicePrompt: 
+  acceptLabel: Kabul Et
+  continueLabel: Devam Et
+  acceptLines:
+  - speaker: Mert
+    text: "Seni geri getiremem. Ama seni unutmayaca\u011F\u0131m."
+  acceptEpilogue:
+  - speaker: 
+    text: "Elif g\xFCl\xFCmsedi ve yava\u015F\xE7a silindi. Ya\u011Fmur dindi."
+  - speaker: 
+    text: Sabah.
+  - speaker: 
+    text: "Mert yata\u011F\u0131nda uyand\u0131. D\xF6ng\xFC yok. Yan\u0131nda kimse yok."
+  - speaker: 
+    text: "Masada bir kutu duruyor. \u0130\xE7inde: {0}."
+  - speaker: 
+    text: "En \xFCstte bir foto\u011Fraf: ikisi birlikte, g\xFCl\xFCms\xFCyorlar."
+  - speaker: Mert
+    text: "Bunca gece cebimde onun y\xFCz\xFC\u011F\xFC vard\u0131. Art\u0131k o yok. Ama ben var\u0131m. Ve ya\u015Famaya devam etmeliyim."
+  - speaker: 
+    text: SON
+  noCluesText: "bo\u015F"
+  continueLines:
+  - speaker: Mert
+    text: "Hay\u0131r. Seni b\u0131rakmayaca\u011F\u0131m."
+  continueMusic: {fileID: 11400000, guid: 8728f4d20305eb14fa95fe4f498b652f, type: 2}
+  stepSound: {fileID: 11400000, guid: 11c12a3626b77b54c87e452175ff4afd, type: 2}
+  chairSound: {fileID: 11400000, guid: ebade38fb8205224fa4b02ed53ba3e45, type: 2}
+  continueEpilogue:
+  - speaker: 
+    text: SON
+  supportLines:
+  - speaker: 
+    text: "Kay\u0131p ya\u015Fayan ve kendini b\xF6yle hissedenler yaln\u0131z de\u011Fil. Konu\u015Fmak yard\u0131mc\u0131 olur.\n\nAcil durumlarda: 112"

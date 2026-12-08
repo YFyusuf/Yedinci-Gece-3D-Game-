@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1937594a7ebdf4e45a5541bf69ed8f20, type: 3}
+  m_Name: Bolum5_Diyalog
+  m_EditorClassIdentifier: Assembly-CSharp::YedinciGece.Data.DialogueDefinition
+  openingLines:
+  - speaker: 
+    text: Elif'in sesi titriyor.
+  - speaker: Elif
+    text: "Yine mi ge\xE7 kald\u0131n? Saat 11, yemek so\u011Fudu."
+  playerName: Mert
+  choices:
+  - text: Elif, iyi misin? Sesin...
+    requiredClue: {fileID: 0}
+    replyLines:
+    - speaker: Elif
+      text: "\u0130yiyim. Her zamanki gibi."
+  - text: Seni seviyorum.
+    requiredClue: {fileID: 0}
+    replyLines:
+    - speaker: Elif
+      text: "(Uzun bir sessizlik.) Ke\u015Fke zaman\u0131nda s\xF6yleseydin."
+  - text: "Beni aram\u0131\u015Fs\u0131n. \xDC\xE7 kez."
+    requiredClue: {fileID: 11400000, guid: ddcd9d214a1c2564288af89632403a43, type: 2}
+    replyLines:
+    - speaker: Elif
+      text: "D\xF6rt. D\xF6rd\xFCnc\xFCy\xFC sen g\xF6rmedin bile, \xE7\xFCnk\xFC o an telefonum yere d\xFC\u015Ft\xFC."
+  outburstLines:
+  - speaker: Mert
+    text: "B\u0131kt\u0131m senden art\u0131k!"
+  closingLines:
+  - speaker: 
+    text: "Elif kap\u0131y\u0131 \xE7arp\u0131p \xE7\u0131kt\u0131. Ya\u011Fmurun sesi i\xE7eri doldu."
+  elifStaysAtEnd: 0
+  openingMood: 1
+  listeningMood: 0
+  replyMood: 1
+  outburstMood: 2

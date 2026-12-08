@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82ddc5701d930814bbd024e77137b5c5, type: 3}
+  m_Name: Bolumler
+  m_EditorClassIdentifier: Assembly-CSharp::YedinciGece.Data.ChapterCatalog
+  chapters:
+  - {fileID: 11400000, guid: 36b5dbcb99b48b64a8890c2b4f44d430, type: 2}
+  - {fileID: 11400000, guid: fe5d67e7e88f46f44bc44b1a47b07521, type: 2}
+  - {fileID: 11400000, guid: 76d79dc02edbd6e4c897941d4912c168, type: 2}
+  - {fileID: 11400000, guid: 1acec4e0afbce7448b4f294434207627, type: 2}
+  - {fileID: 11400000, guid: 192b0a2e94465e841882bc50530ae048, type: 2}
+  - {fileID: 11400000, guid: 8366f5a0a71c5b245bbe1b04fa892029, type: 2}
+  - {fileID: 11400000, guid: 6ea0df55b479bca438e0eab6c7819211, type: 2}

@@ -19,9 +19,18 @@ namespace YedinciGece.EditorTools
         const string ClipFolder = "Assets/Audio/Gecici";
         const string CueFolder = "Assets/Audio/Cues";
         const string LibraryPath = "Assets/Audio/SesKutuphanesi.asset";
+        public const string ImpactCueName = "Darbe";
+        public const string BrakeCrashCueName = "Fren_Carpma";
+        public const string GlassBreakCueName = "Cam_Kirilma";
+        public const string ChairCueName = "Sandalye";
+        public const string ChairCreakCueName = "Sandalye_Gicirti";
+        public const string TensionCueName = "Gerilim";
+        public const string FinaleMusicCueName = "Final_Muzik";
+        public const string SorrowMusicCueName = "Son_B_Muzik";
+        public static string CuePath(string name) => $"{CueFolder}/{name}.asset";
 
         [MenuItem("Yedinci Gece/Ses/Geçici sesleri üret ve sahneye kur")]
-        static void Generate()
+        internal static void Generate()
         {
             try
             {
@@ -64,6 +73,13 @@ namespace YedinciGece.EditorTools
                 ("step", "Adim_2", synth.Footstep()),
                 ("step", "Adim_3", synth.Footstep()),
                 ("step", "Adim_4", synth.Footstep()),
+                ("impact", "Darbe_Bas", synth.HeadImpact()),
+                ("brake", "Fren_Carpma", synth.BrakeAndCrash()),
+                ("glass", "Cam_Kirilma", synth.GlassBreak()),
+                ("chair", "Sandalye_Devrilme", synth.ChairTip()),
+                ("tension", "Gerilim_Dongu", synth.TensionDrone(24f)),
+                ("finaleMusic", "Final_Piyano", synth.FinalePiano()),
+                ("sorrowMusic", "Son_B_Huzun", synth.SorrowPiece()),
                 ("tick", "Saat_Tik", synth.Tick(3400f)),
                 ("tick", "Saat_Tak", synth.Tick(2700f)),
             };
@@ -75,7 +91,7 @@ namespace YedinciGece.EditorTools
             foreach (var f in files)
             {
                 string path = $"{ClipFolder}/{f.name}.wav";
-                ConfigureImport(path, f.group == "rain" || f.group == "thunder");
+                ConfigureImport(path, f.group == "rain" || f.group == "thunder" || f.group == "tension" || f.group == "finaleMusic" || f.group == "sorrowMusic");
                 if (!groups.TryGetValue(f.group, out var list)) groups[f.group] = list = new List<AudioClip>();
                 list.Add(AssetDatabase.LoadAssetAtPath<AudioClip>(path));
             }
@@ -103,6 +119,14 @@ namespace YedinciGece.EditorTools
             var thunder = Cue("Gok_Gurultusu", clips["thunder"], 0.9f, 0.85f, 1.1f, 0f, 50f);
             var tick = Cue("Saat", clips["tick"], 0.35f, 1f, 1f, 1f, 8f);
             var step = Cue("Adim", clips["step"], 0.4f, 0.9f, 1.1f, 0f, 10f);
+            Cue(ImpactCueName, clips["impact"], 1f, 0.95f, 1.05f, 0f, 10f); // ölüm profili kullanır
+            Cue(BrakeCrashCueName, clips["brake"], 1f, 1f, 1f, 0f, 10f);
+            Cue(GlassBreakCueName, clips["glass"], 0.9f, 0.95f, 1.05f, 0f, 10f);
+            Cue(ChairCueName, clips["chair"], 0.7f, 1f, 1f, 0f, 10f);
+            Cue(ChairCreakCueName, clips["creak"], 0.45f, 1.25f, 1.35f, 0f, 10f);
+            Cue(TensionCueName, clips["tension"], 0.22f, 1f, 1f, 0f, 50f);
+            Cue(FinaleMusicCueName, clips["finaleMusic"], 0.45f, 1f, 1f, 0f, 50f);
+            Cue(SorrowMusicCueName, clips["sorrowMusic"], 0.5f, 1f, 1f, 0f, 50f);
 
             var doorOpen = Cue("Kapi_Acilma", clips["creak"], 0.35f, 0.9f, 1.1f, 1f, 14f);
             var doorClose = Cue("Kapi_Kapanma", clips["doorClose"], 0.9f, 0.9f, 1.05f, 1f, 16f);
@@ -151,7 +175,7 @@ namespace YedinciGece.EditorTools
 
         static SoundCue Cue(string name, List<AudioClip> clips, float volume, float pitchMin, float pitchMax, float spatial, float maxDistance)
         {
-            string path = $"{CueFolder}/{name}.asset";
+            string path = CuePath(name);
             var cue = AssetDatabase.LoadAssetAtPath<SoundCue>(path);
             if (cue != null) return cue;
 

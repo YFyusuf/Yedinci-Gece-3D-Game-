@@ -19,6 +19,8 @@ namespace YedinciGece.Audio
         AudioLowPassFilter muffle;
         float cueVolume = 1f;
         int openCount;
+        bool forcedOpen;
+        bool silenced;
 
         public void Construct(SoundCue rain, IEnumerable<ToggleAnimatorInteractable> openings)
         {
@@ -42,6 +44,12 @@ namespace YedinciGece.Audio
             Apply(1f);
         }
 
+        /// <summary>Pencere kapalı olsa da yağmuru açık duyur (örn. evin içinde yağmur yağarken).</summary>
+        public void SetForcedOpen(bool value) => forcedOpen = value;
+
+        /// <summary>Yağmuru yavaşça susturur ya da geri getirir (örn. finalde "yağmur durmuştur").</summary>
+        public void SetSilenced(bool value) => silenced = value;
+
         void OnWindowToggled(bool opened) => openCount = Mathf.Max(0, openCount + (opened ? 1 : -1));
 
         void Update() => Apply(Time.deltaTime * fadeSpeed);
@@ -49,8 +57,9 @@ namespace YedinciGece.Audio
         void Apply(float t)
         {
             if (source == null) return;
-            bool open = openCount > 0;
-            source.volume = Mathf.Lerp(source.volume, cueVolume * (open ? openVolume : closedVolume), t);
+            bool open = openCount > 0 || forcedOpen;
+            float target = silenced ? 0f : cueVolume * (open ? openVolume : closedVolume);
+            source.volume = Mathf.Lerp(source.volume, target, t);
             muffle.cutoffFrequency = Mathf.Lerp(muffle.cutoffFrequency, open ? 22000f : closedMuffleHz, t);
         }
 

@@ -33,6 +33,7 @@ namespace YedinciGece.Interaction
         public string Prompt => locked ? objectName : (isOpen ? objectName + " — kapat" : objectName + " — aç");
         public bool CanInteract => isActiveAndEnabled && animator != null && Time.time >= nextUseTime;
         public bool IsOpen => isOpen;
+        public bool IsLocked => locked;
         public bool IsSeeThrough => isOpen;
 
         /// <summary>Koddan kurulum (örn. hazır paketlerdeki objeler için).</summary>
@@ -50,9 +51,51 @@ namespace YedinciGece.Interaction
             if (message != null) lockedMessage = message;
         }
 
+        /// <summary>
+        /// Kapıyı elle belli bir konuma getirir ve orada tutar (0 = hareketin başı, 1 = sonu).
+        /// Örn. ev bozulmasında yavaş yavaş kapanan kapı. Bırakmak için <see cref="ReleaseHold"/>.
+        /// </summary>
+        public void Hold(bool opening, float normalizedTime)
+        {
+            if (animator == null) return;
+            isOpen = opening;
+            animator.speed = 0f;
+            animator.Play(opening ? openState : closeState, 0, Mathf.Clamp01(normalizedTime));
+            animator.Update(0f);
+        }
+
+        /// <summary>Elle tutmayı bırakır; animasyon kaldığı yerden normal hızla devam eder.</summary>
+        public void ReleaseHold(bool notify)
+        {
+            if (animator == null) return;
+            animator.speed = 1f;
+            if (notify) Toggled?.Invoke(isOpen);
+        }
+
+        /// <summary>Hiç oynatmadan kapalı hâline getirir (örn. bölüm başında; sahnede açık kaydedilmiş çekmece).</summary>
+        public void SnapClosed()
+        {
+            if (animator == null) return;
+            isOpen = false;
+            animator.speed = 1f;
+            animator.Play(closeState, 0, 1f);
+            animator.Update(0f);
+        }
+
+        /// <summary>Koddan aç/kapa (örn. ev bozulmasında kendi kendine kapanan kapı). Kilide bakmaz.</summary>
+        public void SetOpen(bool open)
+        {
+            if (animator == null || isOpen == open) return;
+            animator.speed = 1f;
+            isOpen = open;
+            animator.Play(isOpen ? openState : closeState, 0, 0f);
+            Toggled?.Invoke(isOpen);
+        }
+
         public void Interact(InteractionContext context)
         {
             nextUseTime = Time.time + cooldown;
+            if (animator != null) animator.speed = 1f;
 
             if (locked)
             {

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1937594a7ebdf4e45a5541bf69ed8f20, type: 3}
+  m_Name: Bolum7_Yuzlesme
+  m_EditorClassIdentifier: Assembly-CSharp::YedinciGece.Data.DialogueDefinition
+  openingLines:
+  - speaker: Elif
+    text: "Yine mi ge\xE7 kald\u0131n? Saat 11, yemek so\u011Fudu."
+  playerName: Mert
+  choices:
+  - text: Biliyorum. Bu son gece.
+    requiredClue: {fileID: 0}
+    replyLines:
+    - speaker: Elif
+      text: Ne biliyorsun, Mert?
+  - text: Seni kaybettim. Ve bunu kabul edemiyorum.
+    requiredClue: {fileID: 0}
+    replyLines:
+    - speaker: Elif
+      text: Beni kaybetmedin. Ben zaten gittim.
+  outburstLines:
+  - speaker: Mert
+    text: "B\u0131kt\u0131m sen\u2014"
+  closingLines:
+  - speaker: Elif
+    text: "O gece \xF6len benim, Mert. Sen de\u011Fil."
+  - speaker: Elif
+    text: "Sen sadece ya\u015Famaya devam edemedin."
+  - speaker: Elif
+    text: Beni geri getiremezsin. Ama kendini affedebilirsin.
+  elifStaysAtEnd: 1
+  openingMood: 1
+  listeningMood: 0
+  replyMood: 1
+  outburstMood: 0

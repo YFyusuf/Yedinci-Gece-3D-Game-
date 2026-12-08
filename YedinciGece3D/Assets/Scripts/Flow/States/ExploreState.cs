@@ -25,12 +25,20 @@ namespace YedinciGece.Flow.States
             ctx.Clues.Collected += OnCollected;
             ctx.Clues.AllResolved += OnAllResolved;
             ctx.Breakdown.Finished += OnBreakdownFinished;
-            ctx.Toasts.Toast(ctx.Chapter.Objective, 5f);
+            ctx.Toasts.Toast(StartMessage(), 6f);
 
             if (ctx.Clues.IsAllResolved) OnAllResolved();
         }
 
         public void Tick() { }
+
+        string StartMessage()
+        {
+            if (ctx.Clues.Carried.Count == 0) return ctx.Chapter.Objective;
+            var names = new List<string>();
+            foreach (var clue in ctx.Clues.Carried) names.Add(clue.DisplayName);
+            return ctx.Chapter.Objective + "\n" + string.Format(ctx.Chapter.CluesReturnedMessage, string.Join(", ", names));
+        }
 
         public void Exit()
         {

@@ -14,22 +14,36 @@ namespace YedinciGece.Clues
         [SerializeField] ClueDefinition clue;
         [Tooltip("Çekmece/dolap gibi etkileşimli objelerle aynı hizadaysa ipucu öne geçsin")]
         [SerializeField] int priority = 10;
+        [Tooltip("Yedek yer: bu ipucu önceki gece kaybolduysa bu gece burada çıkar (asıl yerinde değil).")]
+        [SerializeField] bool extraSpot;
 
         public int Priority => priority;
 
         ClueTracker tracker;
 
         public ClueDefinition Clue => clue;
+        public bool IsExtraSpot => extraSpot;
         public string Prompt => clue != null ? clue.DisplayName : "İpucu";
         public bool CanInteract => tracker != null && tracker.StateOf(clue) == ClueState.Pending;
 
         /// <summary>Bölüm başlarken çağrılır. Bu bölüme ait değilse obje gizlenir.</summary>
-        public void Bind(ClueTracker clueTracker)
+        /// <param name="clueHasExtraSpot">Sahnede bu ipucu için bir yedek yer var mı?</param>
+        public void Bind(ClueTracker clueTracker, bool clueHasExtraSpot = false)
         {
             Unbind();
             tracker = clueTracker;
             tracker.Lost += OnLost;
-            gameObject.SetActive(tracker.StateOf(clue) == ClueState.Pending);
+            gameObject.SetActive(ShouldShow(clueHasExtraSpot));
+        }
+
+        // Kaybolup geri gelen ipucu yedek yerinde çıkar; yedek yer yoksa asıl yerinde.
+        // Normal gecelerde yedek yerler boş kalır.
+        bool ShouldShow(bool clueHasExtraSpot)
+        {
+            if (tracker.StateOf(clue) != ClueState.Pending) return false;
+            bool returning = tracker.IsCarried(clue);
+            if (!returning) return !extraSpot;
+            return extraSpot || !clueHasExtraSpot;
         }
 
         public void Interact(InteractionContext context)

@@ -97,6 +97,13 @@ namespace YedinciGece.Flow.States
 
         void PlayClosing()
         {
+            if (dialogue.ElifStaysAtEnd)
+            {
+                Mood(dialogue.ReplyMood);
+                ctx.Narrator.Play(dialogue.ClosingLines, NarrationStyle.Subtitle, () => Step(Finish));
+                return;
+            }
+
             // Tam ekran anlatım ekranı anında karartır; Elif o karanlıkta gider.
             ctx.Narrator.Play(dialogue.ClosingLines, NarrationStyle.FullScreen, () => Step(Finish));
             if (ctx.Elif != null) ctx.Elif.Hide();

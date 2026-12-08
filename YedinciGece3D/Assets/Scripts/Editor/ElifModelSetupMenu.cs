@@ -33,7 +33,7 @@ namespace YedinciGece.EditorTools
         };
 
         [MenuItem("Yedinci Gece/Karakter/Elif modelini kur")]
-        static void Setup()
+        internal static void Setup()
         {
             var model = FindModel();
             if (model == null)
@@ -42,6 +42,7 @@ namespace YedinciGece.EditorTools
                 return;
             }
 
+            CharacterTextureExtractor.Extract(AssetDatabase.GetAssetPath(model)); // beyaz görünmesin
             var controller = BuildController();
             var elif = ReplacePlaceholder(model, controller);
 
@@ -68,6 +69,10 @@ namespace YedinciGece.EditorTools
             var clips = FindClips();
             var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath);
             if (controller == null) controller = AnimatorController.CreateAnimatorControllerAtPath(ControllerPath);
+
+            var layers = controller.layers;
+            layers[0].iKPass = true; // baş ve göz takibi (HeadLookAt) için gerekli
+            controller.layers = layers;
 
             var machine = controller.layers[0].stateMachine;
             foreach (CharacterMood mood in Enum.GetValues(typeof(CharacterMood)))
@@ -153,6 +158,7 @@ namespace YedinciGece.EditorTools
             collider.radius = 0.3f;
             collider.center = new Vector3(0f, 0.85f, 0f);
 
+            model.AddComponent<HeadLookAt>();
             root.AddComponent<FaceTarget>();
             var moods = root.AddComponent<AnimatorMoodPlayer>();
             var moodSo = new SerializedObject(moods);

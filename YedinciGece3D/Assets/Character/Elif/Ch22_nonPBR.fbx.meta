@@ -3,7 +3,12 @@ guid: 9084f3c42b0d7da4c8f246461baa90bd
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Ch22_hair
+    second: {fileID: 2100000, guid: 9c3c1715d43aa4146b5392aff58367cd, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

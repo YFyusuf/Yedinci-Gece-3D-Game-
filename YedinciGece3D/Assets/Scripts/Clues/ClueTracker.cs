@@ -14,6 +14,7 @@ namespace YedinciGece.Clues
     {
         readonly Dictionary<ClueDefinition, ClueState> states = new Dictionary<ClueDefinition, ClueState>();
         readonly List<ClueDefinition> order = new List<ClueDefinition>();
+        readonly HashSet<ClueDefinition> carried = new HashSet<ClueDefinition>();
         readonly IClueRepository repository;
         bool allResolvedRaised;
 
@@ -21,16 +22,33 @@ namespace YedinciGece.Clues
         public event Action<ClueDefinition> Lost;
         public event Action AllResolved;
 
-        public ClueTracker(IEnumerable<ClueDefinition> clues, IClueRepository repository)
+        /// <param name="clues">Bu bölümün ipuçları.</param>
+        /// <param name="earlierClues">Önceki bölümlerin ipuçları: kaybolmuş ve hâlâ bulunmamış olanlar bu gece yeniden çıkar.</param>
+        public ClueTracker(IEnumerable<ClueDefinition> clues, IClueRepository repository, IEnumerable<ClueDefinition> earlierClues = null)
         {
             this.repository = repository;
-            foreach (var clue in clues)
+            foreach (var clue in clues) Add(clue);
+
+            if (earlierClues == null) return;
+            foreach (var clue in earlierClues)
             {
                 if (clue == null || states.ContainsKey(clue)) continue;
-                states[clue] = ClueState.Pending;
-                order.Add(clue);
+                if (!repository.IsLost(clue.Id) || repository.IsCollected(clue.Id)) continue;
+                Add(clue);
+                carried.Add(clue);
             }
         }
+
+        void Add(ClueDefinition clue)
+        {
+            if (clue == null || states.ContainsKey(clue)) return;
+            states[clue] = ClueState.Pending;
+            order.Add(clue);
+        }
+
+        /// <summary>Önceki gece kaybolup bu gece yeniden çıkan ipuçları.</summary>
+        public IReadOnlyCollection<ClueDefinition> Carried => carried;
+        public bool IsCarried(ClueDefinition clue) => clue != null && carried.Contains(clue);
 
         public int Total => order.Count;
         public int CollectedCount => Count(ClueState.Collected);

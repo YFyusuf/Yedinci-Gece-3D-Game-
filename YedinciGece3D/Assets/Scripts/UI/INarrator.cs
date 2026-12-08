@@ -23,6 +23,13 @@ namespace YedinciGece.UI
         void Play(IReadOnlyList<NarrativeLine> lines, NarrationStyle style, Action onComplete);
     }
 
+    /// <summary>Ekranı anında karartır ve açılana kadar karanlık tutar (ölüm, sahne geçişi).</summary>
+    public interface IScreenCurtain
+    {
+        void Cover();
+        void Uncover();
+    }
+
     /// <summary>Ekranın üstünde kısa süreli bilgi yazısı.</summary>
     public interface IToastPresenter
     {

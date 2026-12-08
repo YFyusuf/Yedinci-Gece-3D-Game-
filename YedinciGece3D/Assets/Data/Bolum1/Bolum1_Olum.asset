@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dde7ee5e22b92f74aaed01fd95f75c26, type: 3}
+  m_Name: Bolum1_Olum
+  m_EditorClassIdentifier: Assembly-CSharp::YedinciGece.Data.DeathProfile
+  fallSeconds: 0.45
+  pitch: 65
+  roll: 18
+  yaw: 8
+  drop: 1.1
+  forward: 0.5
+  stumbleSeconds: 0.12
+  impactSound: {fileID: 11400000, guid: 6b8e51637810a3245a64d49122312083, type: 2}
+  silenceSeconds: 1.6

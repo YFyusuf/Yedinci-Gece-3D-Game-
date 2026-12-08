@@ -27,6 +27,8 @@ namespace YedinciGece.Data
 
         [Tooltip("Siyah ekranda gösterilen kapanış (Elif evden çıkar).")]
         [SerializeField] List<NarrativeLine> closingLines = new List<NarrativeLine>();
+        [Tooltip("İşaretliyse kapanış sözleri altyazı olarak gelir ve Elif gitmez (final yüzleşmesi)")]
+        [SerializeField] bool elifStaysAtEnd;
 
         [Header("Elif'in hâli (animasyon)")]
         [SerializeField] CharacterMood openingMood = CharacterMood.Talking;
@@ -45,6 +47,7 @@ namespace YedinciGece.Data
         public IReadOnlyList<DialogueChoice> Choices => choices;
         public IReadOnlyList<NarrativeLine> OutburstLines => outburstLines;
         public IReadOnlyList<NarrativeLine> ClosingLines => closingLines;
+        public bool ElifStaysAtEnd => elifStaysAtEnd;
     }
 
     /// <summary>Oyuncunun söyleyebileceği bir cümle ve Elif'in ona cevabı.</summary>

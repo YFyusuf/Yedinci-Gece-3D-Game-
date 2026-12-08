@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 998e634f7bc0c2244b9d525236751731, type: 3}
+  m_Name: Bolum7
+  m_EditorClassIdentifier: Assembly-CSharp::YedinciGece.Data.ChapterDefinition
+  number: 7
+  title: Yedinci Gece
+  openingLines: []
+  monologue: "Bu sefer farkl\u0131. Foto\u011Fraf... Elif yok. Nerede o?"
+  objective: "Elif evde yok. Salonun ortas\u0131nda bir kutu duruyor."
+  clues:
+  - {fileID: 11400000, guid: 86f9be7f5fdf9814585963607b956419, type: 2}
+  - {fileID: 11400000, guid: ebfa24945e919c94487aaf1b177c3b5c, type: 2}
+  - {fileID: 11400000, guid: bf188b9161e78774e8e3f61de25a311a, type: 2}
+  breakdownKind: 6
+  breakdownLabel: "I\u015F\u0131klar s\xF6n\xFCyor..."
+  breakdownAfterClues: 1
+  breakdownSeconds: 0
+  breakdownMessage: "I\u015F\u0131klar titriyor! Karanl\u0131k \xE7\xF6kmeden kalan ipu\xE7lar\u0131n\u0131 bul."
+  cluesLostMessage: "{0} karanl\u0131kta kayboldu. Ba\u015Fka bir gece yeniden \xE7\u0131kacak."
+  cluesReturnedMessage: "D\xFCn gece kaybolan {0} bu gece yeniden ortaya \xE7\u0131kt\u0131."
+  elifHint: Salondan bir ses geliyor...
+  dialogue: {fileID: 0}
+  followObjective: "Daire kap\u0131s\u0131 kendili\u011Finden a\xE7\u0131ld\u0131. D\u0131\u015Far\u0131 \xE7\u0131k."
+  followFlickerSeconds: 0
+  death: {fileID: 0}
+  afterDeathLines: []
+  closingLine: 
+  music: {fileID: 11400000, guid: 33f13d33853a15f4d82a098a97e3b954, type: 2}
+  finale: {fileID: 11400000, guid: 9aacc30e14a915e40b44cdda4e8bcc9b, type: 2}

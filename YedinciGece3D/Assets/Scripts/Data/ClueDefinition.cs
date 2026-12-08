@@ -2,6 +2,17 @@ using UnityEngine;
 
 namespace YedinciGece.Data
 {
+    /// <summary>İpucunun evdeki görünüşü. Model yokken basit şekillerden kurulur; sonra gerçek modelle değiştirilebilir.</summary>
+    public enum ClueShape
+    {
+        Cube,
+        PhotoTogether, PhotoFaded, PhotoMertOnly,
+        Cups, Book, Tickets, Necklace, PhoneBroken, PhoneLit,
+        Trophy, Letter, LetterFull, PerfumeBroken,
+        RingBox, RingLoose, DiaryPage, HouseKey, CarKey,
+        Glove, Bracelet, Umbrella,
+    }
+
     /// <summary>
     /// Bir ipucunun verisi (adı, anı metni...). Evdeki fiziksel obje ayrıdır: <c>ClueObject</c> buna bağlanır.
     /// Project panelinde sağ tık → Create → Yedinci Gece → İpucu ile oluşturulur.
@@ -20,10 +31,14 @@ namespace YedinciGece.Data
         [Tooltip("Ev bozulmasında kaybolmaz (örn. 1. bölümdeki fotoğraf)")]
         [SerializeField] bool guaranteed;
 
+        [Tooltip("Evdeki görünüşü (otomatik kurulum bu şekli ipucu objesine kurar)")]
+        [SerializeField] ClueShape shape = ClueShape.Cube;
+
         public string Id => string.IsNullOrWhiteSpace(id) ? name : id;
         public string DisplayName => displayName;
         public string Memory => memory;
         public bool IsKey => isKey;
         public bool Guaranteed => guaranteed;
+        public ClueShape Shape => shape;
     }
 }

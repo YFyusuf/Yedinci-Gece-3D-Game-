@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 998e634f7bc0c2244b9d525236751731, type: 3}
+  m_Name: Bolum6
+  m_EditorClassIdentifier: Assembly-CSharp::YedinciGece.Data.ChapterDefinition
+  number: 6
+  title: "Kav\u015Fak"
+  openingLines: []
+  monologue: "Art\u0131k biliyorum. Ne yaparsam yapay\u0131m, o gidiyor. Ve ben pe\u015Finden gidiyorum."
+  objective: "Neler oldu\u011Funu \xF6\u011Frenmek istiyorsan ipu\xE7lar\u0131n\u0131 topla ve e\u015Fini bul."
+  clues:
+  - {fileID: 11400000, guid: ab0064112cceb9e40bb0f2152a4a5cfa, type: 2}
+  - {fileID: 11400000, guid: d01b04dbd315c0c4cbc5085f9b6331c2, type: 2}
+  - {fileID: 11400000, guid: b840131f97db1204aa0f788bdafe4036, type: 2}
+  breakdownKind: 5
+  breakdownLabel: "Ev da\u011F\u0131l\u0131yor..."
+  breakdownAfterClues: 1
+  breakdownSeconds: 35
+  breakdownMessage: "Duvarlar siliniyor! Ev tamamen da\u011F\u0131lmadan kalan ipu\xE7lar\u0131n\u0131 bul."
+  cluesLostMessage: "Ev da\u011F\u0131ld\u0131. {0} bu gece kayboldu."
+  cluesReturnedMessage: "D\xFCn gece kaybolan {0} bu gece yeniden ortaya \xE7\u0131kt\u0131."
+  elifHint: Salondan bir ses geliyor...
+  dialogue: {fileID: 11400000, guid: f8169ed0c56940a418c4b7f018fd8805, type: 2}
+  followObjective: "Yatak odas\u0131na farlar vuruyor. Elif'in pe\u015Finden git."
+  followFlickerSeconds: 2.5
+  death: {fileID: 11400000, guid: e10de0f61d0968f4181dd124e5d2c940, type: 2}
+  afterDeathLines:
+  - speaker: 
+    text: "Siyah\u0131n i\xE7inde, \u0131slak asfaltta: k\u0131r\u0131k bir parf\xFCm \u015Fi\u015Fesi. Tek bir eldiven."
+  - speaker: "\u0130\xE7 ses"
+    text: "Buras\u0131. Onu kaybetti\u011Fim yer."
+  closingLine: "Bu sefer farkl\u0131 olacak. \xC7\xFCnk\xFC art\u0131k ne oldu\u011Funu biliyorum."
+  music: {fileID: 11400000, guid: 521f202de30cb6d418907434a9f89118, type: 2}
+  finale: {fileID: 0}

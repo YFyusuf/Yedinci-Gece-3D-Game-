@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 998e634f7bc0c2244b9d525236751731, type: 3}
+  m_Name: Bolum2
+  m_EditorClassIdentifier: Assembly-CSharp::YedinciGece.Data.ChapterDefinition
+  number: 2
+  title: "Bo\u015F \xC7er\xE7eve"
+  openingLines: []
+  monologue: "Bu sahneyi hat\u0131rl\u0131yorum. Ama bu sefer farkl\u0131 olacak. Olmal\u0131."
+  objective: "Neler oldu\u011Funu \xF6\u011Frenmek istiyorsan ipu\xE7lar\u0131n\u0131 topla ve e\u015Fini bul."
+  clues:
+  - {fileID: 11400000, guid: 746451294e05a5a488fcee35d5bb5f4f, type: 2}
+  - {fileID: 11400000, guid: d8fe24df83e41aa49967913705f63dd6, type: 2}
+  - {fileID: 11400000, guid: 86eca9c382dd45e4586acb839bf53fe7, type: 2}
+  breakdownKind: 1
+  breakdownLabel: "Banyo kap\u0131s\u0131 kapan\u0131yor..."
+  breakdownAfterClues: 1
+  breakdownSeconds: 20
+  breakdownMessage: "Banyonun kap\u0131s\u0131 kendi kendine kapan\u0131yor! Kapanmadan i\xE7eri gir."
+  cluesLostMessage: "Kap\u0131 kapand\u0131. {0} bu gece i\xE7eride kald\u0131."
+  cluesReturnedMessage: "D\xFCn gece kaybolan {0} bu gece yeniden ortaya \xE7\u0131kt\u0131."
+  elifHint: Salondan bir ses geliyor...
+  dialogue: {fileID: 11400000, guid: b896739994dc50a40a7f938e4910b22e, type: 2}
+  followObjective: "Elif'in pe\u015Finden git."
+  followFlickerSeconds: 2.5
+  death: {fileID: 11400000, guid: 16867c99bada96b43bb77dabbb79a832, type: 2}
+  afterDeathLines: []
+  closingLine: "Foto\u011Fraf... d\xFCn buradayd\u0131. Nerede?"
+  music: {fileID: 11400000, guid: 521f202de30cb6d418907434a9f89118, type: 2}
+  finale: {fileID: 0}

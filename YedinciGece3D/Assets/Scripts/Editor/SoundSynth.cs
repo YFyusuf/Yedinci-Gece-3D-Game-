@@ -193,6 +193,258 @@ namespace YedinciGece.EditorTools
             return Normalize(buf, 0.7f);
         }
 
+        /// <summary>Başın kapı kasasına çarpması: tok, ağır bir darbe ve ardından sönen bir kulak çınlaması.</summary>
+        public float[] HeadImpact()
+        {
+            var buf = new float[Samples(3.2f)];
+            AddThump(buf, 0, 58f, 0.12f, 1f);
+            AddThump(buf, 0, 140f, 0.05f, 0.5f);
+            AddNoiseBurst(buf, 0, 700f, 0.05f, 0.7f);
+            AddClick(buf, Samples(0.004f), 900f, 0.5f, 3f); // ahşabın tok sesi
+
+            // Kulak çınlaması: yüksek, ince, yavaşça kaybolan bir ton.
+            int start = Samples(0.15f);
+            for (int i = start; i < buf.Length; i++)
+            {
+                float t = (i - start) / (float)Rate;
+                float env = Mathf.Clamp01(t / 0.4f) * Mathf.Exp(-t / 1.1f);
+                buf[i] += 0.05f * env * Mathf.Sin(2f * Mathf.PI * 5600f * t);
+            }
+            return Normalize(buf, 0.9f);
+        }
+
+        /// <summary>
+        /// Arkada hafif, kısık gerilim: çok alçak, yavaşça nefes alan bir uğultu, hafif ortaçağ aralığı (tritone)
+        /// ve uzaktan rüzgâr gibi süzülmüş hışırtı. Kesintisiz döner.
+        /// </summary>
+        public float[] TensionDrone(float seconds)
+        {
+            int loop = Samples(seconds), fade = Samples(2f);
+            var buf = new float[loop + fade];
+            // Döngü başa sarınca ses atlamasın: frekanslar ve dalgalanmalar süreye tam bölünsün.
+            float F(float hz) => Mathf.Round(hz * seconds) / seconds;
+            float a1 = F(55f), a2 = F(55.4f), tri = F(77.8f), high = F(233f);
+            float lfo1 = 1f / seconds, lfo2 = 3f / seconds;
+
+            float lp = 0f, aLp = OnePole(400f);
+            for (int i = 0; i < buf.Length; i++)
+            {
+                float t = i / (float)Rate;
+                float breathe = 0.6f + 0.4f * Mathf.Sin(2f * Mathf.PI * lfo1 * t);
+                float uneasy = 0.5f + 0.5f * Mathf.Sin(2f * Mathf.PI * lfo2 * t + 1.3f);
+                float tone = Mathf.Sin(2f * Mathf.PI * a1 * t) + 0.8f * Mathf.Sin(2f * Mathf.PI * a2 * t)
+                             + 0.35f * uneasy * Mathf.Sin(2f * Mathf.PI * tri * t)
+                             + 0.06f * uneasy * Mathf.Sin(2f * Mathf.PI * high * t);
+                lp += aLp * (Noise() - lp);
+                buf[i] = breathe * (0.5f * tone + 1.2f * lp);
+            }
+
+            var output = new float[loop];
+            for (int i = 0; i < loop; i++)
+            {
+                float w = i < fade ? i / (float)fade : 1f;
+                output[i] = buf[i] * w + (i < fade ? buf[loop + i] * (1f - w) : 0f);
+            }
+            return Normalize(output, 0.7f);
+        }
+
+        /// <summary>
+        /// Final için sade, duygusal piyano: La minör – Fa – Do – Sol, yavaş arpejler üstünde basit bir ezgi.
+        /// Kuyruğu başa eklenir; kesintisiz döner.
+        /// </summary>
+        public float[] FinalePiano()
+        {
+            const float beat = 60f / 66f;
+            int[][] arps =
+            {
+                new[] { 45, 52, 57, 60, 64, 60, 57, 52 }, // Am
+                new[] { 41, 48, 53, 57, 60, 57, 53, 48 }, // F
+                new[] { 48, 55, 60, 64, 67, 64, 60, 55 }, // C
+                new[] { 43, 50, 55, 59, 62, 59, 55, 50 }, // G
+            };
+            // (nota, vuruş sayısı) — her ölçü 4 vuruş
+            (int note, float beats)[][] melody =
+            {
+                new[] { (76, 2f), (74, 1f), (72, 1f) },
+                new[] { (72, 2f), (69, 2f) },
+                new[] { (67, 1f), (72, 1f), (76, 2f) },
+                new[] { (74, 4f) },
+                new[] { (76, 1f), (81, 1f), (79, 2f) },
+                new[] { (77, 1f), (76, 1f), (72, 2f) },
+                new[] { (76, 1f), (74, 1f), (72, 2f) },
+                new[] { (71, 2f), (74, 2f) },
+            };
+
+            int bars = melody.Length;
+            int loop = Samples(bars * 4f * beat);
+            var buf = new float[loop + Samples(4f)];
+
+            for (int bar = 0; bar < bars; bar++)
+            {
+                var arp = arps[bar % arps.Length];
+                for (int k = 0; k < arp.Length; k++)
+                    AddPianoNote(buf, Samples((bar * 4f + k * 0.5f) * beat), arp[k], 0.22f * (k == 0 ? 1.4f : 1f), 2.6f);
+
+                float at = bar * 4f;
+                foreach (var (note, beats) in melody[bar])
+                {
+                    AddPianoNote(buf, Samples(at * beat), note, 0.42f, 1.2f + beats * beat);
+                    at += beats;
+                }
+            }
+
+            // Basit oda yankısı (geri beslemeli gecikme).
+            int d1 = Samples(0.083f), d2 = Samples(0.131f);
+            for (int i = d2; i < buf.Length; i++) buf[i] += 0.28f * buf[i - d1] + 0.18f * buf[i - d2];
+
+            var output = new float[loop];
+            for (int i = 0; i < buf.Length; i++) output[i % loop] += buf[i];
+            return Normalize(output, 0.75f);
+        }
+
+        /// <summary>
+        /// "Devam Et" sonu için ağır, hüzünlü parça: Re minör – Si bemol – Sol minör – La; yavaşça kabaran yaylı sesi
+        /// üstünde seyrek piyano. Kesintisiz döner.
+        /// </summary>
+        public float[] SorrowPiece()
+        {
+            const float beat = 60f / 50f;
+            int[][] chords =
+            {
+                new[] { 38, 50, 57, 62, 65 }, // Dm
+                new[] { 34, 46, 53, 58, 62 }, // Bb
+                new[] { 31, 43, 50, 55, 58 }, // Gm
+                new[] { 33, 45, 52, 57, 61 }, // A
+            };
+            (int note, float beats)[][] melody =
+            {
+                new[] { (69, 2f), (65, 2f) },
+                new[] { (65, 2f), (62, 2f) },
+                new[] { (62, 1f), (64, 1f), (65, 2f) },
+                new[] { (64, 4f) },
+                new[] { (69, 1f), (72, 1f), (70, 2f) },
+                new[] { (69, 2f), (65, 2f) },
+                new[] { (67, 1f), (65, 1f), (64, 2f) },
+                new[] { (62, 4f) },
+            };
+
+            int bars = melody.Length;
+            float barSeconds = 4f * beat;
+            int loop = Samples(bars * barSeconds);
+            var buf = new float[loop + Samples(6f)];
+
+            for (int bar = 0; bar < bars; bar++)
+            {
+                var chord = chords[bar % chords.Length];
+                int start = Samples(bar * barSeconds);
+                for (int k = 0; k < chord.Length; k++)
+                    AddPad(buf, start, chord[k], k == 0 ? 0.16f : 0.1f, barSeconds + 1.5f);
+
+                // Seyrek piyano: ölçü başında bas, yarısında akorun bir notası.
+                AddPianoNote(buf, start, chord[1], 0.2f, 3f);
+                AddPianoNote(buf, start + Samples(2f * beat), chord[3], 0.12f, 2.5f);
+
+                float at = bar * 4f;
+                foreach (var (note, beats) in melody[bar])
+                {
+                    AddPianoNote(buf, Samples(at * beat), note, 0.32f, 1.6f + beats * beat);
+                    at += beats;
+                }
+            }
+
+            int d1 = Samples(0.11f), d2 = Samples(0.173f), d3 = Samples(0.29f);
+            for (int i = d3; i < buf.Length; i++) buf[i] += 0.3f * buf[i - d1] + 0.2f * buf[i - d2] + 0.12f * buf[i - d3];
+
+            var output = new float[loop];
+            for (int i = 0; i < buf.Length; i++) output[i % loop] += buf[i];
+            return Normalize(output, 0.75f);
+        }
+
+        // Yaylı gibi yumuşak zemin sesi: yavaş giriş ve çıkış, hafif titreşim, iki yakın ses (koro etkisi).
+        static void AddPad(float[] buf, int start, int midi, float amp, float seconds)
+        {
+            float f = 440f * Mathf.Pow(2f, (midi - 69) / 12f);
+            int len = Samples(seconds);
+            float attack = Mathf.Min(1.6f, seconds * 0.4f), release = 1.5f;
+            for (int i = 0; i < len && start + i < buf.Length; i++)
+            {
+                float t = i / (float)Rate;
+                float env = Mathf.Clamp01(t / attack) * Mathf.Clamp01((seconds - t) / release);
+                float vib = 1f + 0.003f * Mathf.Sin(2f * Mathf.PI * 5f * t);
+                float v = Mathf.Sin(2f * Mathf.PI * f * vib * t) + 0.8f * Mathf.Sin(2f * Mathf.PI * f * 1.004f * t)
+                          + 0.25f * Mathf.Sin(2f * Mathf.PI * f * 2f * t);
+                buf[start + i] += amp * env * v;
+            }
+        }
+
+        // Yumuşak piyano tonu: birkaç harmonik, hızlı vuruş, üst harmonikler daha çabuk söner.
+        static void AddPianoNote(float[] buf, int start, int midi, float amp, float decay)
+        {
+            float f = 440f * Mathf.Pow(2f, (midi - 69) / 12f);
+            int len = Samples(decay * 2.5f);
+            for (int i = 0; i < len && start + i < buf.Length; i++)
+            {
+                float t = i / (float)Rate;
+                float attack = Mathf.Clamp01(t / 0.006f);
+                float v = Mathf.Sin(2f * Mathf.PI * f * t) * Mathf.Exp(-t / decay)
+                          + 0.45f * Mathf.Sin(2f * Mathf.PI * f * 2.002f * t) * Mathf.Exp(-t / (decay * 0.5f))
+                          + 0.2f * Mathf.Sin(2f * Mathf.PI * f * 3.005f * t) * Mathf.Exp(-t / (decay * 0.3f))
+                          + 0.08f * Mathf.Sin(2f * Mathf.PI * f * 4.01f * t) * Mathf.Exp(-t / (decay * 0.2f));
+                buf[start + i] += amp * attack * v;
+            }
+        }
+
+        /// <summary>Lastik fren cızırtısı, ardından çarpma (6. bölüm: kavşak).</summary>
+        public float[] BrakeAndCrash()
+        {
+            float screech = 1.1f;
+            var buf = new float[Samples(screech + 2.2f)];
+            var bp = Biquad.BandPass(2600f, 6f);
+            for (int i = 0; i < Samples(screech); i++)
+            {
+                float t = i / (float)Rate;
+                float env = Mathf.Clamp01(t / 0.08f) * (0.6f + 0.4f * t / screech);
+                float f = 2300f + 300f * Mathf.Sin(2f * Mathf.PI * 7f * t) - 250f * t;
+                float tone = Mathf.Sin(2f * Mathf.PI * f * t) * 0.5f + Mathf.Sin(2f * Mathf.PI * f * 1.5f * t) * 0.2f;
+                buf[i] += env * (0.35f * tone + 0.6f * bp.Process(Noise()));
+            }
+            int hit = Samples(screech);
+            AddThump(buf, hit, 55f, 0.18f, 1.2f);
+            AddThump(buf, hit, 120f, 0.08f, 0.7f);
+            AddNoiseBurst(buf, hit, 2500f, 0.12f, 1f);
+            for (int k = 0; k < 14; k++) // dağılan cam ve metal
+                AddPing(buf, hit + Samples(Range(0.01f, 0.5f)), Range(2500f, 6500f), Range(0.02f, 0.08f), Range(0.05f, 0.15f));
+            FadeOut(buf, 0.6f);
+            return Normalize(buf, 0.95f);
+        }
+
+        /// <summary>Kalın cam kırılması (4. bölüm: cam kapı).</summary>
+        public float[] GlassBreak()
+        {
+            var buf = new float[Samples(2.2f)];
+            AddThump(buf, 0, 70f, 0.1f, 0.8f);
+            AddNoiseBurst(buf, 0, 5000f, 0.08f, 0.8f);
+            for (int k = 0; k < 22; k++)
+                AddPing(buf, Samples(Range(0f, 0.9f)), Range(2800f, 7500f), Range(0.02f, 0.1f), Range(0.05f, 0.2f));
+            FadeOut(buf, 0.5f);
+            return Normalize(buf, 0.9f);
+        }
+
+        /// <summary>Ahşap bir sandalyenin devrilip yere düşmesi: kısa bir sürtünme, iki tok vuruş.</summary>
+        public float[] ChairTip()
+        {
+            var buf = new float[Samples(1.2f)];
+            AddNoiseBurst(buf, 0, 900f, 0.06f, 0.25f);
+            int first = Samples(0.18f);
+            AddThump(buf, first, 95f, 0.07f, 0.9f);
+            AddClick(buf, first, 700f, 0.7f, 4f);
+            int second = Samples(0.34f);
+            AddThump(buf, second, 120f, 0.05f, 0.5f);
+            AddClick(buf, second, 950f, 0.45f, 4f);
+            AddClick(buf, Samples(0.45f), 1200f, 0.2f, 4f);
+            return Normalize(buf, 0.8f);
+        }
+
         /// <summary>Saat tik-takı.</summary>
         public float[] Tick(float pitchHz)
         {

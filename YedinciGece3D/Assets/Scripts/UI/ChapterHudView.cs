@@ -46,14 +46,14 @@ namespace YedinciGece.UI
             {
                 GuiKit.Fill(new Rect(20f, 20f, 440f, 90f), new Color(0f, 0f, 0f, 0.5f));
                 GUI.Label(new Rect(35f, 25f, 420f, 40f), $"BÖLÜM {chapter.Number} — {chapter.Title}", hudStyle);
-                GUI.Label(new Rect(35f, 65f, 420f, 40f), $"İpuçları: {tracker.CollectedCount}/{tracker.Total}", hudStyle);
+                if (tracker.Total > 0) GUI.Label(new Rect(35f, 65f, 420f, 40f), $"İpuçları: {tracker.CollectedCount}/{tracker.Total}", hudStyle);
 
                 if (breakdown != null && breakdown.IsActive && breakdown.Duration > 0f)
                 {
                     float k = breakdown.Remaining / breakdown.Duration;
                     GuiKit.Fill(new Rect(20f, 120f, 440f, 24f), new Color(0f, 0f, 0f, 0.6f));
                     GuiKit.Fill(new Rect(22f, 122f, 436f * k, 20f), new Color(1f, 0.75f, 0.3f));
-                    GUI.Label(new Rect(20f, 146f, 440f, 40f), $"Işıklar sönüyor... {Mathf.CeilToInt(breakdown.Remaining)}", hudStyle);
+                    GUI.Label(new Rect(20f, 146f, 440f, 40f), $"{chapter.BreakdownLabel} {Mathf.CeilToInt(breakdown.Remaining)}", hudStyle);
                 }
             }
 

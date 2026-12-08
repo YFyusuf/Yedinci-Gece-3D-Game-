@@ -2,6 +2,8 @@ using YedinciGece.Characters;
 using YedinciGece.Clues;
 using YedinciGece.Data;
 using YedinciGece.House;
+using YedinciGece.Interaction;
+using YedinciGece.Player;
 using YedinciGece.UI;
 
 namespace YedinciGece.Flow
@@ -15,11 +17,19 @@ namespace YedinciGece.Flow
         public IMessagePresenter Messages { get; }
         public IChoicePresenter Choices { get; }
         public IToastPresenter Toasts { get; }
+        /// <summary>Bu bölümün ev bozulması (ışıklar, kapı...).</summary>
         public IHouseBreakdown Breakdown { get; }
+        /// <summary>Evin ışıkları; bölüm sonunda karartmak için.</summary>
+        public IHouseBreakdown Lights { get; }
         public ElifPresence Elif { get; }
+        public IScreenCurtain Curtain { get; }
+        public IDeathPresenter Death { get; }
+        /// <summary>Bu bölümün ölüm noktası (yoksa null).</summary>
+        public PlayerTriggerZone DeathZone { get; }
 
         public ChapterContext(ChapterDefinition chapter, ClueTracker clues, INarrator narrator, IMessagePresenter messages, IChoicePresenter choices,
-                              IToastPresenter toasts, IHouseBreakdown breakdown, ElifPresence elif)
+                              IToastPresenter toasts, IHouseBreakdown breakdown, ElifPresence elif,
+                              IScreenCurtain curtain, IDeathPresenter death, PlayerTriggerZone deathZone, IHouseBreakdown lights)
         {
             Chapter = chapter;
             Clues = clues;
@@ -29,6 +39,10 @@ namespace YedinciGece.Flow
             Toasts = toasts;
             Breakdown = breakdown;
             Elif = elif;
+            Curtain = curtain;
+            Death = death;
+            DeathZone = deathZone;
+            Lights = lights;
         }
     }
 }

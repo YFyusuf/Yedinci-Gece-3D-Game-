@@ -10,7 +10,7 @@ namespace YedinciGece.UI
     /// Anlatım satırlarını çizer. Oynarken karakter durur. Tam ekran anlatım bitince siyah yavaşça açılır.
     /// Bağımlılığı (girdi) dışarıdan verilir: <see cref="Construct"/>.
     /// </summary>
-    public sealed class NarrationView : MonoBehaviour, INarrator
+    public sealed class NarrationView : MonoBehaviour, INarrator, IScreenCurtain
     {
         [SerializeField] float fadeOutSeconds = 1.2f;
         [Tooltip("İstemsiz patlama yazısının titreme genliği (sanal piksel)")]
@@ -22,12 +22,23 @@ namespace YedinciGece.UI
         Action onComplete;
         int index;
         int startedFrame;
+        float lineShownAt;
         float blackAlpha;
+        bool covered;
         GUIStyle centerStyle, speakerCenterStyle, speakerStyle, textStyle, outburstStyle, hintStyle, hintCenterStyle;
 
         public bool IsPlaying { get; private set; }
 
         public void Construct(IInputService inputService) => input = inputService;
+
+        public void Cover()
+        {
+            covered = true;
+            blackAlpha = 1f;
+        }
+
+        /// <summary>Karanlığı serbest bırakır; ekran yavaşça açılır (tam ekran anlatım sürmüyorsa).</summary>
+        public void Uncover() => covered = false;
 
         public void Play(IReadOnlyList<NarrativeLine> narrativeLines, NarrationStyle narrationStyle, Action completed)
         {
@@ -42,6 +53,7 @@ namespace YedinciGece.UI
             onComplete = completed;
             index = 0;
             startedFrame = Time.frameCount;
+            lineShownAt = Time.unscaledTime;
             if (style == NarrationStyle.FullScreen) blackAlpha = 1f;
 
             if (!IsPlaying) input?.Block(this);
@@ -52,13 +64,14 @@ namespace YedinciGece.UI
         void LateUpdate()
         {
             bool fullScreenShowing = IsPlaying && style == NarrationStyle.FullScreen;
-            if (!fullScreenShowing && blackAlpha > 0f)
+            if (!fullScreenShowing && !covered && blackAlpha > 0f)
                 blackAlpha = Mathf.MoveTowards(blackAlpha, 0f, Time.deltaTime / fadeOutSeconds);
 
             if (!IsPlaying) return;
-            if (Time.frameCount == startedFrame || input == null || !input.Actions.ConfirmPressed) return;
+            if (Time.frameCount == startedFrame || input == null || !CanContinue || !input.Actions.ConfirmPressed) return;
 
             index++;
+            lineShownAt = Time.unscaledTime;
             if (index < lines.Count) return;
 
             IsPlaying = false;
@@ -67,6 +80,9 @@ namespace YedinciGece.UI
             onComplete = null;
             done?.Invoke(); // yeni bir anlatım başlatabilir
         }
+
+        // Yazı okunacak kadar ekranda kalmadan geçilemez.
+        bool CanContinue => IsPlaying && Time.unscaledTime >= lineShownAt + ReadingTime.For(lines[index].speaker, lines[index].text);
 
         void OnGUI()
         {
@@ -84,7 +100,7 @@ namespace YedinciGece.UI
                 if (!string.IsNullOrEmpty(line.speaker))
                     GUI.Label(new Rect(screen.x / 2f - 700f, screen.y / 2f - 130f, 1400f, 50f), line.speaker, speakerCenterStyle);
                 GUI.Label(new Rect(screen.x / 2f - 700f, screen.y / 2f - 80f, 1400f, 200f), line.text, centerStyle);
-                GUI.Label(new Rect(0f, screen.y - 80f, screen.x, 40f), "devam: E / tıkla / dokun", hintCenterStyle);
+                if (CanContinue) GUI.Label(new Rect(0f, screen.y - 80f, screen.x, 40f), "devam: E / tıkla / dokun", hintCenterStyle);
                 return;
             }
 
@@ -104,7 +120,7 @@ namespace YedinciGece.UI
             {
                 GUI.Label(textRect, line.text, textStyle);
             }
-            GUI.Label(new Rect(panel.x + 40f, panel.yMax - 50f, panel.width - 80f, 40f), "devam: E / tıkla / dokun", hintStyle);
+            if (CanContinue) GUI.Label(new Rect(panel.x + 40f, panel.yMax - 50f, panel.width - 80f, 40f), "devam: E / tıkla / dokun", hintStyle);
         }
 
         void OnDisable()

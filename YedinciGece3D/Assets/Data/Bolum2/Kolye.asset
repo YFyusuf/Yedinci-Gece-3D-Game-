@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc075e3a81924d44698ea4b25edf8811, type: 3}
+  m_Name: Kolye
+  m_EditorClassIdentifier: Assembly-CSharp::YedinciGece.Data.ClueDefinition
+  id: kolye
+  displayName: Kolye
+  memory: "Ona ilk y\u0131l d\xF6n\xFCm\xFCm\xFCzde alm\u0131\u015Ft\u0131m. Hi\xE7 \xE7\u0131karmazd\u0131. Neden burada?"
+  isKey: 0
+  guaranteed: 0
+  shape: 7

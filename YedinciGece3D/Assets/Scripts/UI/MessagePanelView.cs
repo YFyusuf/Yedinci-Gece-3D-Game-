@@ -11,6 +11,7 @@ namespace YedinciGece.UI
         IInputService input;
         string title, body;
         int openedFrame;
+        float openedAt;
         GUIStyle titleStyle, bodyStyle, hintStyle;
 
         public bool IsOpen { get; private set; }
@@ -23,6 +24,7 @@ namespace YedinciGece.UI
             this.title = title;
             this.body = body;
             openedFrame = Time.frameCount;
+            openedAt = Time.unscaledTime;
             IsOpen = true;
             input.Block(this);
         }
@@ -31,8 +33,11 @@ namespace YedinciGece.UI
         void LateUpdate()
         {
             if (!IsOpen || Time.frameCount == openedFrame) return;
-            if (input.Actions.ConfirmPressed) Close();
+            if (CanClose && input.Actions.ConfirmPressed) Close();
         }
+
+        // Anı okunacak kadar ekranda kalmadan kapanmaz.
+        bool CanClose => Time.unscaledTime >= openedAt + ReadingTime.For(title, body);
 
         void Close()
         {
@@ -56,7 +61,7 @@ namespace YedinciGece.UI
             GuiKit.Fill(panel, new Color(0.02f, 0.03f, 0.05f, 0.9f));
             GUI.Label(new Rect(panel.x + 40f, panel.y + 25f, panel.width - 80f, 40f), title, titleStyle);
             GUI.Label(new Rect(panel.x + 40f, panel.y + 75f, panel.width - 80f, 170f), body, bodyStyle);
-            GUI.Label(new Rect(panel.x + 40f, panel.yMax - 50f, panel.width - 80f, 40f), "devam: E / tıkla / dokun", hintStyle);
+            if (CanClose) GUI.Label(new Rect(panel.x + 40f, panel.yMax - 50f, panel.width - 80f, 40f), "devam: E / tıkla / dokun", hintStyle);
         }
 
         void EnsureStyles()

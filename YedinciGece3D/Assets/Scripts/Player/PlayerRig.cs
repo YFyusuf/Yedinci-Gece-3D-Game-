@@ -13,7 +13,8 @@ namespace YedinciGece.Player
     [RequireComponent(typeof(PlayerInputProvider), typeof(CursorLockService), typeof(CameraMount))]
     [RequireComponent(typeof(PlayerMotor), typeof(PlayerLook), typeof(HeadBob))]
     [RequireComponent(typeof(PlayerInteractor), typeof(MessagePanelView), typeof(InteractionPromptView))]
-    [RequireComponent(typeof(TouchControlsView))]
+    [RequireComponent(typeof(TouchControlsView), typeof(FirstPersonDeathView), typeof(PlayerSway))]
+    [RequireComponent(typeof(EndingCinematicView), typeof(SitDownView))]
     [DisallowMultipleComponent]
     public sealed class PlayerRig : MonoBehaviour { }
 }
